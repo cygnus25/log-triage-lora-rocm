@@ -1,0 +1,6 @@
+real_data/
+data/
+outputs/
+__pycache__/
+*.pyc
+.env
