@@ -108,7 +108,7 @@ def main() -> None:
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    base = AutoModelForCausalLM.from_pretrained(args.base_model, torch_dtype=torch.bfloat16, device_map="auto")
+    base = AutoModelForCausalLM.from_pretrained(args.base_model, dtype=torch.bfloat16, device_map="auto")
     base.eval()
     print("| Variant | Acc | F1 | FPR | MITRE Exact | Strict Schema | Eval Time |")
     print("|---|---:|---:|---:|---:|---:|---:|")

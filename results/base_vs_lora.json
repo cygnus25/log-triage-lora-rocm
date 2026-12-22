@@ -1,0 +1,38 @@
+{
+  "base": {
+    "variant": "base-7b",
+    "n": 226,
+    "accuracy": 66.8,
+    "precision": 90.3,
+    "recall": 28.0,
+    "f1": 42.7,
+    "fpr": 2.4,
+    "fp_by_source": {
+      "loghub_apache": "0/42",
+      "loghub_linux": "0/42",
+      "loghub_openssh": "3/42"
+    },
+    "mitre_exact_pct": 8.0,
+    "valid_json_pct": 99.6,
+    "strict_schema_pct": 99.6,
+    "eval_time_s": 170.3
+  },
+  "lora": {
+    "variant": "lora-7b",
+    "n": 226,
+    "accuracy": 100.0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1": 100.0,
+    "fpr": 0.0,
+    "fp_by_source": {
+      "loghub_apache": "0/42",
+      "loghub_linux": "0/42",
+      "loghub_openssh": "0/42"
+    },
+    "mitre_exact_pct": 100.0,
+    "valid_json_pct": 100.0,
+    "strict_schema_pct": 100.0,
+    "eval_time_s": 295.1
+  }
+}

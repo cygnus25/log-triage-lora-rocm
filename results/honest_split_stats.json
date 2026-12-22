@@ -1,0 +1,12 @@
+{
+  "train": 544,
+  "test": 301,
+  "train_labels": {
+    "malicious": 250,
+    "benign": 294
+  },
+  "test_labels": {
+    "benign": 126,
+    "malicious": 175
+  }
+}

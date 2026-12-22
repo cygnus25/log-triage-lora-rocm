@@ -1,0 +1,28 @@
+{
+  "train_loss": 0.1065,
+  "train_time_s": 66.8,
+  "base": {
+    "variant": "base-7b (no-source)",
+    "n": 301,
+    "accuracy": 42.2,
+    "precision": 100.0,
+    "recall": 0.6,
+    "f1": 1.1,
+    "fpr": 0.0,
+    "mitre_exact_pct": 0.0,
+    "valid_json_pct": 100.0,
+    "eval_time_s": 176.8
+  },
+  "lora": {
+    "variant": "honest-lora-7b (no-source, zip-split)",
+    "n": 301,
+    "accuracy": 99.7,
+    "precision": 99.4,
+    "recall": 100.0,
+    "f1": 99.7,
+    "fpr": 0.8,
+    "mitre_exact_pct": 39.4,
+    "valid_json_pct": 100.0,
+    "eval_time_s": 382.1
+  }
+}
