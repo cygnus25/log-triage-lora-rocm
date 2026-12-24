@@ -3,10 +3,36 @@
 Native `bfloat16` LoRA fine-tuning for **`Qwen/Qwen2.5-7B-Instruct`** on real public telemetry ([LogPAI Loghub](https://github.com/logpai/loghub), [OTRF/Security-Datasets](https://github.com/OTRF/Security-Datasets), [NextronSystems/evtx-baseline](https://github.com/NextronSystems/evtx-baseline) `v0.8.5`, and [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES)) on AMD Instinct MI300X (`ROCm 10.2`, `192 GB` HBM3).
 
 > [!WARNING]
-> **Three-stage shortcut-leak audit (v1 -> v2 -> v3).**
+> **Four-stage shortcut-leak audit (v1 -> v2 -> v3 -> v3.1).**
 > - **v1** included a `Source:` header that leaked the label (`100.0%` MITRE exact).
 > - **v2** removed `Source:` and split `OTRF` by `.zip` (`99.7%` F1 / `0.8%` FPR / `39.4%` MITRE), **but** when tested on real benign Windows 2022 AD Sysmon logs in v3, it flagged **`350/350` benign Windows events as malicious (`100.0%` FPR, `0` TN)** — proving v2's `99.7%` F1 was a **Windows-vs-Linux format shortcut**.
-> - **v3** adds host-OS-disjoint benign Windows telemetry (`win10_client` train -> `win2022_ad` eval), strips `Hostname`/`Computer`/`User`/`Domain`/`UtcTime` (and scrubs `theshire.local` / `mordordc` / `workstation*`), and drops Windows FPR **`100.0% -> 7.71%`** (`13x` reduction) while lifting F1 **`49.4% -> 85.7%`**.
+> - **v3** added host-OS-disjoint benign Windows telemetry (`win10_client` train -> `win2022_ad` eval), scrubbed host/domain fields (`Hostname`, `Computer`, `User`, `Domain`, `UtcTime`, `theshire.local`, `mordordc`, `workstation*`), and dropped Windows FPR **`100.0% -> 7.71%`** (`13x` reduction; `85.7%` F1).
+> - **v3.1** explicitly scanned `Sysmon`, `Security.evtx`, and `PowerShell%4Operational.evtx`, restricted evaluation strictly to EventIDs present in **all 4 buckets** (`{1, 10, 11, 12, 13, 4688}`), and pushed `windows_eid_strict` to **`95.3%` Acc / `89.6%` F1 / `2.04%` FPR** (`windows_ood_eid_strict`: **`89.7%` Acc / `54.5%` F1 / `2.04%` FPR**; `combined_strict`: **`96.1%` Acc / `91.2%` F1 / `1.70%` FPR**).
+
+## v3.1 Strict EventID-Matched Results (All 4 Shortcuts Eliminated)
+
+Raw output: [results/v3_1_eid_strict.json](results/v3_1_eid_strict.json). Shared EventIDs present in all 4 buckets (Win10 train benign, Win2022 AD eval benign, OTRF train, OTRF eval): **`{1, 10, 11, 12, 13, 4688}`** (`13` non-shared `OTRF` eval rows dropped; `v3.1` LoRA train: `124.7s / $0.069`).
+
+| Variant | Test Slice | `n` | Acc | F1 | Precision | Recall | FPR | MITRE Exact | TP / FP / FN / TN |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `base-7b` | `windows_eid_strict` | 704 | 77.1% | 4.7% | 80.0% | 2.4% | 0.19% | 0.0% | `4 / 1 / 160 / 539` |
+| **`v3.1-eid-strict-lora-7b`** | **`windows_eid_strict`** | **704** | **95.3%** | **89.6%** | **92.8%** | **86.6%** | **2.04%** | **24.4%** | **`142 / 11 / 22 / 529`** |
+| `base-7b` | `windows_ood_eid_strict` | 633 | 87.5% | 27.5% | 93.8% | 16.1% | 0.19% | 5.4% | `15 / 1 / 78 / 539` |
+| **`v3.1-eid-strict-lora-7b`** | **`windows_ood_eid_strict`** | **633** | **89.7%** | **54.5%** | **78.0%** | **41.9%** | **2.04%** | **8.6%** | **`39 / 11 / 54 / 529`** |
+| **`v3.1-eid-strict-lora-7b`** | **`linux_ssh`** | **136** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **0.00%** | **100.0%** | **`28 / 0 / 0 / 108`** |
+| `base-7b` | `combined_strict` | 840 | 77.6% | 5.1% | 83.3% | 2.6% | 0.15% | 0.0% | `5 / 1 / 187 / 647` |
+| **`v3.1-eid-strict-lora-7b`** | **`combined_strict`** | **840** | **96.1%** | **91.2%** | **93.9%** | **88.5%** | **1.70%** | **35.4%** | **`170 / 11 / 22 / 637`** |
+
+### Per-EventID Breakdown (`v3.1-eid-strict-lora-7b`)
+
+| EventID | ID `n` | ID F1 | ID FPR | ID TP / FP | OOD `n` | OOD F1 | OOD FPR | OOD TP / FP |
+| :--- | ---: | ---: | ---: | :--- | ---: | ---: | ---: | :--- |
+| `1` (Sysmon Proc Create) | 94 | 57.1% | 1.11% | `2 / 1` | 139 | 59.2% | 1.11% | `21 / 1` |
+| `10` (Process Access) | 134 | 85.0% | 2.22% | `34 / 2` | 104 | **76.9%** | 2.22% | `10 / 2` |
+| `11` (File Create) | 102 | 66.7% | 0.00% | `6 / 0` | 100 | 46.2% | 0.00% | `3 / 0` |
+| `12` (Registry Create/Del) | 140 | **96.1%** | 3.33% | `49 / 3` | 92 | 33.3% | 3.33% | `1 / 3` |
+| `13` (Registry Value Set) | 134 | **95.7%** | 4.44% | `44 / 4` | 108 | 30.8% | 4.44% | `4 / 4` |
+| `4688` (Security Proc Create) | 100 | **77.8%** | 1.11% | `7 / 1` | 90 | n/a (0 atk) | 1.11% | `0 / 1` |
 
 ## v3 Causal Ablation Results (Host-Scrubbed, Host-OS-Disjoint, `r=16`, `alpha=32`, `3` epochs, `$1.99/hr`)
 
