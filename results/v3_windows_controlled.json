@@ -1,0 +1,275 @@
+{
+  "timestamp": "2026-12-24T01:40:51",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "seed": 42,
+  "epochs": 3,
+  "otrf_meta": {
+    "zips_per_tactic": {
+      "credential_access": 12,
+      "execution": 4,
+      "lateral_movement": 12,
+      "persistence": 6,
+      "discovery": 8
+    }
+  },
+  "target_eids": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "23",
+    "4104",
+    "4688",
+    "4769",
+    "5140",
+    "5145"
+  ],
+  "benign_train_files": [
+    "win10_client/Microsoft-Windows-Sysmon%4Operational.evtx"
+  ],
+  "benign_eval_files": [
+    "win2022_ad/Microsoft-Windows-Sysmon%4Operational.evtx"
+  ],
+  "split_counts": {
+    "v2_train": 546,
+    "v3_train": 891,
+    "otrf_train": 232,
+    "otrf_test": 177,
+    "win10_benign_train": 345,
+    "win2022_benign_eval": 350,
+    "evtx_ood_atk": 74,
+    "loghub_train": 314,
+    "loghub_test": 136,
+    "win10_eids": {
+      "1": 65,
+      "10": 70,
+      "11": 70,
+      "12": 70,
+      "13": 70
+    },
+    "win2022_eids": {
+      "1": 70,
+      "10": 70,
+      "11": 70,
+      "12": 70,
+      "13": 70
+    },
+    "otrf_test_eids": {
+      "12": 50,
+      "13": 44,
+      "11": 12,
+      "5145": 3,
+      "4688": 10,
+      "5140": 1,
+      "10": 44,
+      "1": 4,
+      "23": 1,
+      "4104": 8
+    }
+  },
+  "variants": {
+    "base_7b": {
+      "variant": "base-7b",
+      "slices": {
+        "windows_controlled": {
+          "n": 527,
+          "tp": 5,
+          "fp": 0,
+          "fn": 172,
+          "tn": 350,
+          "accuracy": 67.4,
+          "precision": 100.0,
+          "recall": 2.8,
+          "f1": 5.5,
+          "fpr": 0.0,
+          "mitre_exact_pct": 0.0,
+          "valid_json_pct": 100.0
+        },
+        "windows_ood_evtx": {
+          "n": 424,
+          "tp": 11,
+          "fp": 0,
+          "fn": 63,
+          "tn": 350,
+          "accuracy": 85.1,
+          "precision": 100.0,
+          "recall": 14.9,
+          "f1": 25.9,
+          "fpr": 0.0,
+          "mitre_exact_pct": 2.7,
+          "valid_json_pct": 100.0
+        },
+        "linux_ssh": {
+          "n": 136,
+          "tp": 0,
+          "fp": 0,
+          "fn": 28,
+          "tn": 108,
+          "accuracy": 79.4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "mitre_exact_pct": 0.0,
+          "valid_json_pct": 100.0
+        },
+        "combined": {
+          "n": 663,
+          "tp": 5,
+          "fp": 0,
+          "fn": 200,
+          "tn": 458,
+          "accuracy": 69.8,
+          "precision": 100.0,
+          "recall": 2.4,
+          "f1": 4.8,
+          "fpr": 0.0,
+          "mitre_exact_pct": 0.0,
+          "valid_json_pct": 100.0
+        },
+        "eval_time_s": 200.5
+      }
+    },
+    "v2_linux_benign_lora_7b": {
+      "variant": "v2-linux-benign-lora-7b",
+      "train_n": 546,
+      "train_labels": {
+        "benign": 252,
+        "malicious": 294
+      },
+      "train_loss": 0.1096,
+      "train_time_s": 67.7,
+      "est_train_usd": 0.0374,
+      "slices": {
+        "windows_controlled": {
+          "n": 527,
+          "tp": 173,
+          "fp": 350,
+          "fn": 4,
+          "tn": 0,
+          "accuracy": 32.8,
+          "precision": 33.1,
+          "recall": 97.7,
+          "f1": 49.4,
+          "fpr": 100.0,
+          "mitre_exact_pct": 25.4,
+          "valid_json_pct": 100.0
+        },
+        "windows_ood_evtx": {
+          "n": 424,
+          "tp": 74,
+          "fp": 350,
+          "fn": 0,
+          "tn": 0,
+          "accuracy": 17.5,
+          "precision": 17.5,
+          "recall": 100.0,
+          "f1": 29.7,
+          "fpr": 100.0,
+          "mitre_exact_pct": 17.6,
+          "valid_json_pct": 100.0
+        },
+        "linux_ssh": {
+          "n": 136,
+          "tp": 28,
+          "fp": 1,
+          "fn": 0,
+          "tn": 107,
+          "accuracy": 99.3,
+          "precision": 96.6,
+          "recall": 100.0,
+          "f1": 98.2,
+          "fpr": 0.93,
+          "mitre_exact_pct": 100.0,
+          "valid_json_pct": 100.0
+        },
+        "combined": {
+          "n": 663,
+          "tp": 201,
+          "fp": 351,
+          "fn": 4,
+          "tn": 107,
+          "accuracy": 46.5,
+          "precision": 36.4,
+          "recall": 98.0,
+          "f1": 53.1,
+          "fpr": 76.64,
+          "mitre_exact_pct": 35.6,
+          "valid_json_pct": 100.0
+        },
+        "eval_time_s": 203.2
+      }
+    },
+    "v3_win_controlled_lora_7b": {
+      "variant": "v3-win-controlled-lora-7b",
+      "train_n": 891,
+      "train_labels": {
+        "malicious": 294,
+        "benign": 597
+      },
+      "train_loss": 0.073,
+      "train_time_s": 111.0,
+      "est_train_usd": 0.0614,
+      "slices": {
+        "windows_controlled": {
+          "n": 527,
+          "tp": 153,
+          "fp": 27,
+          "fn": 24,
+          "tn": 323,
+          "accuracy": 90.3,
+          "precision": 85.0,
+          "recall": 86.4,
+          "f1": 85.7,
+          "fpr": 7.71,
+          "mitre_exact_pct": 32.8,
+          "valid_json_pct": 100.0
+        },
+        "windows_ood_evtx": {
+          "n": 424,
+          "tp": 29,
+          "fp": 26,
+          "fn": 45,
+          "tn": 324,
+          "accuracy": 83.3,
+          "precision": 52.7,
+          "recall": 39.2,
+          "f1": 45.0,
+          "fpr": 7.43,
+          "mitre_exact_pct": 5.4,
+          "valid_json_pct": 100.0
+        },
+        "linux_ssh": {
+          "n": 136,
+          "tp": 28,
+          "fp": 0,
+          "fn": 0,
+          "tn": 108,
+          "accuracy": 100.0,
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "fpr": 0.0,
+          "mitre_exact_pct": 100.0,
+          "valid_json_pct": 100.0
+        },
+        "combined": {
+          "n": 663,
+          "tp": 181,
+          "fp": 27,
+          "fn": 24,
+          "tn": 431,
+          "accuracy": 92.3,
+          "precision": 87.0,
+          "recall": 88.3,
+          "f1": 87.7,
+          "fpr": 5.9,
+          "mitre_exact_pct": 41.5,
+          "valid_json_pct": 100.0
+        },
+        "eval_time_s": 210.1
+      }
+    }
+  }
+}
