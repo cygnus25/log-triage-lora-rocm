@@ -36,6 +36,32 @@ Raw output: [results/v3_1_eid_strict.json](results/v3_1_eid_strict.json). Shared
 | `13` (Registry Value Set) | 134 | **95.7%** | 4.44% | `44 / 4` | 108 | 30.8% | 4.44% | `4 / 4` |
 | `4688` (Security Proc Create) | 100 | **77.8%** | 1.11% | `7 / 1` | 90 | n/a (0 atk) | 1.11% | `0 / 1` |
 
+## v3.2 Multi-Dataset LoRA (`OTRF` + File-Split `EVTX-ATTACK-SAMPLES` + Tactic MITRE)
+
+Raw output: [results/v3_2_multidataset.json](results/v3_2_multidataset.json) ([run_v3_2_multidataset.py](run_v3_2_multidataset.py)). Trains on `1,071` rows combining `OTRF` and a disjoint 50% `.evtx` file split of `EVTX-ATTACK-SAMPLES` (`train_loss = 0.0672`, `134.6s / $0.0744`, eval `162.5s`), evaluated on the same shared EventIDs `{1, 10, 11, 12, 13, 4688}`.
+
+| Test Slice | `n` | Acc | F1 | Precision | Recall | FPR | MITRE Exact | MITRE Tactic | TP / FP / FN / TN |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `windows_otrf_eval` | 704 | 92.8% | 85.6% | 79.6% | **92.7%** | 7.22% | **34.8%** | 34.8% | `152 / 39 / 12 / 501` |
+| **`windows_evtx_holdout`** | **638** | **89.5%** | **`68.2%`** | `63.7%` | **`73.5%`** | `7.59%` | **`46.9%`** | **46.9%** | **`72 / 41 / 26 / 499`** |
+| **`linux_ssh`** | **136** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **0.00%** | **100.0%** | **100.0%** | **`28 / 0 / 0 / 108`** |
+
+### Per-EventID Breakdown (`v3.2`, ID vs. `EVTX-ATTACK-SAMPLES` Holdout)
+
+| EventID | OTRF `n` | OTRF F1 | OTRF FPR | OTRF TP / FP | EVTX Holdout `n` | EVTX F1 | EVTX FPR | EVTX TP / FP |
+| :--- | ---: | ---: | ---: | :--- | ---: | ---: | ---: | :--- |
+| `1` (Sysmon Proc Create) | 94 | 46.2% | 6.67% | `3 / 6` | 138 | **`87.5%`** | 6.67% | `42 / 6` |
+| `10` (Process Access) | 134 | **90.3%** | 7.78% | `42 / 7` | 103 | **78.8%** | 7.78% | `13 / 7` |
+| `11` (File Create) | 102 | 73.7% | 0.00% | `7 / 0` | 112 | **68.6%** | 1.11% | `12 / 1` |
+| `12` (Registry Create/Del) | 140 | 86.0% | 16.67% | `49 / 15` | 95 | **`0.0%`** | 17.78% | `0 / 16` |
+| `13` (Registry Value Set) | 134 | 88.7% | 11.11% | `43 / 10` | 100 | `40.0%` | 11.11% | `5 / 10` |
+| `4688` (Security Proc Create) | 100 | 84.2% | 1.11% | `8 / 1` | 90 | n/a (0 atk) | 1.11% | `0 / 1` |
+
+**v3.2 Takeaways (vs. v3.1):**
+- Adding disjoint `EVTX-ATTACK-SAMPLES` training data lifted holdout `EVTX` F1 **`54.5% -> 68.2%`** (`+13.7 pp`, recall **`41.9% -> 73.5%`**), `MITRE Exact` **`8.6% -> 46.9%`** (`+38.3 pp`), and `EID 1` holdout F1 **`59.2% -> 87.5%`**, `EID 11` **`46.2% -> 68.6%`**.
+- **Trade-off:** Broadening attack diversity raised benign FPR **`2.04% -> 7.22%` / `7.59%`** (`11 -> 39 / 41` FPs, concentrated in `EID 12/13` registry events at `11.1-17.8%` FPR).
+- **Remaining gap:** `EID 12` holdout still scored `0/5` TP (`0.0%` F1) and `EID 13` only `5/10` TP (`40.0%` F1); registry events remain the weakest cross-dataset EventIDs.
+
 ## v3 Causal Ablation Results (Host-Scrubbed, Host-OS-Disjoint, `r=16`, `alpha=32`, `3` epochs, `$1.99/hr`)
 
 Raw output: [results/v3_windows_controlled.json](results/v3_windows_controlled.json). Total v3 job wall time: `1,115s` (`$0.62`; LoRA train: `67.7s / $0.037` v2, `111.0s / $0.061` v3).
