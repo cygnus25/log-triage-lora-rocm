@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<rect width="1120" height="440" rx="12" fill="#0c0e14" stroke="#1e2638" stroke-width="1.5"/>
+<text x="28" y="36" fill="#e2e8f0" font-size="18" font-weight="700">SOC Log Triage LoRA: 4-Stage Shortcut-Leak Audit (Qwen2.5-7B, MI300X)</text>
+<text x="28" y="56" fill="#8b98b1" font-size="11.5">Real telemetry only: OTRF/Security-Datasets, NextronSystems/evtx-baseline v0.8.5 (Win10 &#8594; Win2022 AD), EVTX-ATTACK-SAMPLES</text>
+<rect x="28" y="76" width="510" height="336" rx="10" fill="#111521" stroke="#1e2638"/>
+<text x="48" y="104" fill="#e2e8f0" font-size="13.5" font-weight="700">A. False Positive Rate on Clean Win2022 AD Logs</text>
+<text x="48" y="122" fill="#8b98b1" font-size="10.5">Lower is better (0% = zero false alarms)</text>
+<text x="203" y="170" fill="#e2e8f0" font-size="11" text-anchor="end">base-7b (zero-shot)</text>
+<rect x="215" y="152" width="250" height="28" rx="4" fill="#182032"/>
+<rect x="215" y="152" width="3.0" height="28" rx="4" fill="#8b98b1"/>
+<text x="223" y="196" fill="#8b98b1" font-size="10">0.19% FPR &#183; 4.7% F1</text>
+<text x="203" y="232" fill="#e2e8f0" font-size="11" text-anchor="end">v2 LoRA (no Win benign)</text>
+<rect x="215" y="214" width="250" height="28" rx="4" fill="#182032"/>
+<rect x="215" y="214" width="250.0" height="28" rx="4" fill="#f87171"/>
+<text x="223" y="258" fill="#8b98b1" font-size="10">100.00% FPR &#183; 350/350 FP</text>
+<text x="203" y="294" fill="#e2e8f0" font-size="11" text-anchor="end">v3 LoRA (+Win10, scrub)</text>
+<rect x="215" y="276" width="250" height="28" rx="4" fill="#182032"/>
+<rect x="215" y="276" width="19.3" height="28" rx="4" fill="#fbbf24"/>
+<text x="223" y="320" fill="#8b98b1" font-size="10">7.71% FPR &#183; 85.7% F1</text>
+<text x="203" y="356" fill="#e2e8f0" font-size="11" text-anchor="end">v3.1 LoRA (strict EID)</text>
+<rect x="215" y="338" width="250" height="28" rx="4" fill="#182032"/>
+<rect x="215" y="338" width="5.1" height="28" rx="4" fill="#4ade80"/>
+<text x="223" y="382" fill="#8b98b1" font-size="10">2.04% FPR &#183; 89.6% F1</text>
+<rect x="562" y="76" width="530" height="336" rx="10" fill="#111521" stroke="#1e2638"/>
+<text x="582" y="104" fill="#e2e8f0" font-size="13.5" font-weight="700">B. v3.1 Per-EventID F1: OTRF (ID) vs. EVTX (OOD)</text>
+<rect x="582" y="116" width="10" height="10" rx="2" fill="#7aa2f7"/><text x="598" y="125" fill="#8b98b1" font-size="10">OTRF unseen zips (ID)</text>
+<rect x="748" y="116" width="10" height="10" rx="2" fill="#c084fc"/><text x="764" y="125" fill="#8b98b1" font-size="10">EVTX-ATTACK-SAMPLES (OOD)</text>
+<line x1="612" y1="345.0" x2="1068" y2="345.0" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="606" y="349.0" fill="#8b98b1" font-size="9.5" text-anchor="end">0%</text>
+<line x1="612" y1="297.5" x2="1068" y2="297.5" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="606" y="301.5" fill="#8b98b1" font-size="9.5" text-anchor="end">25%</text>
+<line x1="612" y1="250.0" x2="1068" y2="250.0" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="606" y="254.0" fill="#8b98b1" font-size="9.5" text-anchor="end">50%</text>
+<line x1="612" y1="202.5" x2="1068" y2="202.5" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="606" y="206.5" fill="#8b98b1" font-size="9.5" text-anchor="end">75%</text>
+<line x1="612" y1="155.0" x2="1068" y2="155.0" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="606" y="159.0" fill="#8b98b1" font-size="9.5" text-anchor="end">100%</text>
+<rect x="626" y="236.5" width="22" height="108.5" rx="3" fill="#7aa2f7"/>
+<text x="637" y="231.5" fill="#7aa2f7" font-size="9" text-anchor="middle">57</text>
+<rect x="652" y="232.5" width="22" height="112.5" rx="3" fill="#c084fc"/>
+<text x="663" y="227.5" fill="#c084fc" font-size="9" text-anchor="middle">59</text>
+<text x="650" y="361" fill="#e2e8f0" font-size="10.5" text-anchor="middle" font-weight="700">1</text>
+<text x="650" y="375" fill="#8b98b1" font-size="9" text-anchor="middle">ProcCreate</text>
+<rect x="700" y="183.5" width="22" height="161.5" rx="3" fill="#7aa2f7"/>
+<text x="711" y="178.5" fill="#7aa2f7" font-size="9" text-anchor="middle">85</text>
+<rect x="726" y="198.9" width="22" height="146.1" rx="3" fill="#c084fc"/>
+<text x="737" y="193.9" fill="#c084fc" font-size="9" text-anchor="middle">77</text>
+<text x="724" y="361" fill="#e2e8f0" font-size="10.5" text-anchor="middle" font-weight="700">10</text>
+<text x="724" y="375" fill="#8b98b1" font-size="9" text-anchor="middle">ProcAccess</text>
+<rect x="774" y="218.3" width="22" height="126.7" rx="3" fill="#7aa2f7"/>
+<text x="785" y="213.3" fill="#7aa2f7" font-size="9" text-anchor="middle">67</text>
+<rect x="800" y="257.2" width="22" height="87.8" rx="3" fill="#c084fc"/>
+<text x="811" y="252.2" fill="#c084fc" font-size="9" text-anchor="middle">46</text>
+<text x="798" y="361" fill="#e2e8f0" font-size="10.5" text-anchor="middle" font-weight="700">11</text>
+<text x="798" y="375" fill="#8b98b1" font-size="9" text-anchor="middle">FileCreate</text>
+<rect x="848" y="162.4" width="22" height="182.6" rx="3" fill="#7aa2f7"/>
+<text x="859" y="157.4" fill="#7aa2f7" font-size="9" text-anchor="middle">96</text>
+<rect x="874" y="281.7" width="22" height="63.3" rx="3" fill="#c084fc"/>
+<text x="885" y="276.7" fill="#c084fc" font-size="9" text-anchor="middle">33</text>
+<text x="872" y="361" fill="#e2e8f0" font-size="10.5" text-anchor="middle" font-weight="700">12</text>
+<text x="872" y="375" fill="#8b98b1" font-size="9" text-anchor="middle">RegCreate</text>
+<rect x="922" y="163.2" width="22" height="181.8" rx="3" fill="#7aa2f7"/>
+<text x="933" y="158.2" fill="#7aa2f7" font-size="9" text-anchor="middle">96</text>
+<rect x="948" y="286.5" width="22" height="58.5" rx="3" fill="#c084fc"/>
+<text x="959" y="281.5" fill="#c084fc" font-size="9" text-anchor="middle">31</text>
+<text x="946" y="361" fill="#e2e8f0" font-size="10.5" text-anchor="middle" font-weight="700">13</text>
+<text x="946" y="375" fill="#8b98b1" font-size="9" text-anchor="middle">RegSet</text>
+<rect x="996" y="197.2" width="22" height="147.8" rx="3" fill="#7aa2f7"/>
+<text x="1007" y="192.2" fill="#7aa2f7" font-size="9" text-anchor="middle">78</text>
+<text x="1033" y="339" fill="#8b98b1" font-size="8.5" text-anchor="middle">n/a</text>
+<text x="1020" y="361" fill="#e2e8f0" font-size="10.5" text-anchor="middle" font-weight="700">4688</text>
+<text x="1020" y="375" fill="#8b98b1" font-size="9" text-anchor="middle">SecProc</text>
+<text x="582" y="396" fill="#8b98b1" font-size="9.5">EID 10 transfers best (85% &#8594; 77%); Registry 12/13 drops sharply OOD (96% &#8594; 31%). 4688 OOD has 0 attack rows.</text>
+</svg>
