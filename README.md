@@ -1,6 +1,6 @@
 # Real-Data SOC Log Triage LoRA Pipeline (AMD MI300X / ROCm)
 
-Native `bfloat16` LoRA fine-tuning for **`Qwen/Qwen2.5-7B-Instruct`** on real public telemetry ([LogPAI Loghub](https://github.com/logpai/loghub), [OTRF/Security-Datasets](https://github.com/OTRF/Security-Datasets), [NextronSystems/evtx-baseline](https://github.com/NextronSystems/evtx-baseline) `v0.8.5`, and [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES)) on AMD Instinct MI300X (`ROCm 10.2`, `192 GB` HBM3).
+Native `bfloat16` LoRA fine-tuning for **`Qwen/Qwen2.5-7B-Instruct`** on real public telemetry ([LogPAI Loghub](https://github.com/logpai/loghub), [OTRF/Security-Datasets](https://github.com/OTRF/Security-Datasets), [NextronSystems/evtx-baseline](https://github.com/NextronSystems/evtx-baseline) `v0.8.5`, and [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES)) on AMD Instinct MI300X (`ROCm 10.2`, `192 GB` HBM3). See [MODEL_CARD.md](MODEL_CARD.md) for full adapter specifications, data provenance, and limitations.
 
 ![SOC Log Triage LoRA shortcut-leak audit v1 to v3.2](assets/lora-leak-audit-v1-v32.jpg)
 
