@@ -2,7 +2,7 @@
 
 Native `bfloat16` LoRA fine-tuning for **`Qwen/Qwen2.5-7B-Instruct`** on real public telemetry ([LogPAI Loghub](https://github.com/logpai/loghub), [OTRF/Security-Datasets](https://github.com/OTRF/Security-Datasets), [NextronSystems/evtx-baseline](https://github.com/NextronSystems/evtx-baseline) `v0.8.5`, and [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES)) on AMD Instinct MI300X (`ROCm 10.2`, `192 GB` HBM3).
 
-![SOC Log Triage LoRA shortcut-leak audit v1 to v3.2](assets/lora-leak-audit-v1-v32.svg)
+![SOC Log Triage LoRA shortcut-leak audit v1 to v3.2](assets/lora-leak-audit-v1-v32.jpg)
 
 > [!WARNING]
 > **Four-stage shortcut-leak audit (v1 -> v2 -> v3 -> v3.1).**
